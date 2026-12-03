@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quote Generator</title>
+<style>
+body{font-family:Arial; text-align:center; padding:30px; background:#f5f0ff}
+.box{background:white; padding:30px; border-radius:15px; max-width:600px; margin:auto}
+button{background:#7c3aed; color:white; border:none; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:16px}
+.history{text-align:left; margin-top:20px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💬 Random Quote Generator</h1>
+<p id="quote" style="font-size:20px">"Click below to get a quote"</p>
+<p id="author" style="color:grey"></p>
+<button onclick="getQuote()">✨ New Quote</button>
+<div class="history">
+<h3>📜 History</h3>
+{% for q, a in history %}
+<p>"{{q}}" - <b>{{a}}</b></p>
+{% endfor %}
+</div>
+</div>
+<script>
+async function getQuote(){
+  let res = await fetch('/new-quote');
+  let data = await res.json();
+  document.getElementById('quote').innerText = '"' + data.quote + '"';
+  document.getElementById('author').innerText = "- " + data.author;
+  location.reload();
+}
+</script>
+</body>
+</html>
